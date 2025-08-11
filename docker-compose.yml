@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7
+    ports:
+      - 6379:6379
+  automatic1111:
+    image: automatic1111/stable-diffusion-webui:latest
+    environment:
+      - CLI_ARGS=--api --no-half
+    ports:
+      - 7860:7860
+    volumes:
+      - ./sd_models:/data/models
+    shm_size: '1gb'

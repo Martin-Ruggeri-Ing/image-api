@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+requests
+pydantic
+redis
+rq
+python-dotenv
+Pillow
