@@ -141,17 +141,17 @@ Código entregado como punto de partida. Adaptalo según tu uso.
 
 ```mermaid
 flowchart TD
-  A[Recibir POST /generate_from_script] --> B[Dividir guion en escenas]
-  B --> C[Construir prompt por escena (canal + guion + escena)]
-  C --> D{¿Prompt encontrado en cache?}
-  D -- Sí --> E[Devolver ruta cached y marcar escena como "cached"]
-  D -- No --> F[Encolar job en Redis (RQ)]
-  F --> G[Worker RQ toma job]
-  G --> H[Generar imagen: llamar AUTOMATIC1111 /sdapi/v1/txt2img]
-  H --> I[Recibir imagen (base64) y decodificar bytes]
-  I --> J[Guardar imagen en almacenamiento local]
-  J --> K[Guardar mapping prompt_hash -> path en Redis cache]
-  K --> L[Actualizar job como completado con path]
-  E --> M[Cliente consulta estado via /job_status/{job_id}]
+  A[Receive POST /generate_from_script] --> B[Split script into scenes]
+  B --> C[Build prompt per scene]
+  C --> D{Prompt found in cache?}
+  D -- Yes --> E[Return cached path and mark scene as cached]
+  D -- No --> F[Enqueue job in Redis (RQ)]
+  F --> G[Worker takes job]
+  G --> H[Generate image: call AUTOMATIC1111 /sdapi/v1/txt2img]
+  H --> I[Receive base64 image and decode bytes]
+  I --> J[Save image to local storage]
+  J --> K[Save mapping prompt_hash -> path in Redis cache]
+  K --> L[Mark job completed with path]
+  E --> M[Client queries status via /job_status/{job_id}]
   L --> M
 ```
